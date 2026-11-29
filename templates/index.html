@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automation Suite | CodeAlpha Task 3</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131a26;
+      --border: #233044;
+      --input: #0d131d;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --blue: #38bdf8;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 26px 20px 60px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .header h1 { margin: 0; font-size: 1.5rem; }
+    .header p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .badge {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h2 { margin: 0 0 4px; font-size: 1.08rem; display: flex; align-items: center; gap: 8px; }
+    .sub { color: var(--muted); font-size: 0.84rem; margin: 0 0 14px; }
+    textarea, input {
+      width: 100%;
+      background: var(--input);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    textarea:focus, input:focus { border-color: var(--accent); }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .btn {
+      background: var(--accent);
+      color: #041b13;
+      font-weight: 700;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn:hover { background: var(--accent-hover); color: #fff; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      text-decoration: none;
+    }
+    .btn-ghost:hover { color: var(--text); border-color: var(--muted); }
+    .box {
+      background: var(--input);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.84rem;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+    .tag {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--blue);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin: 3px 4px 3px 0;
+      font-size: 0.8rem;
+    }
+    .folder-title { color: var(--accent); font-weight: 600; margin-top: 8px; }
+    .log-item {
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(35, 48, 68, 0.6);
+      font-size: 0.82rem;
+    }
+    .log-time { color: var(--muted); font-family: monospace; margin-right: 6px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>Python Task Automation Suite <span class="badge">os • shutil • re • urllib</span></h1>
+        <p>Automated File Organizer, Regex Email Extractor, Web Metadata Scraper &amp; Audit Logger.</p>
+      </div>
+      <a href="/download_report" class="btn">Download Session Report (.TXT)</a>
+    </div>
+
+    <div class="grid">
+      <!-- 1. Smart File Organizer -->
+      <div class="card">
+        <div>
+          <h2>📁 1. Smart File Organizer</h2>
+          <p class="sub">Automatically classifies messy files in <code>demo_workspace/</code> into folders by extension.</p>
+          <div class="box" id="treeBox"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" onclick="runOrganizer('organize')">Auto-Organize Files</button>
+          <button class="btn-ghost" onclick="runOrganizer('reset')">Reset Messy Workspace</button>
+        </div>
+      </div>
+
+      <!-- 2. Regex Email Extractor -->
+      <div class="card">
+        <div>
+          <h2>📧 2. Regex Email Extractor</h2>
+          <p class="sub">Parses raw text with Python <code>re</code> to extract, deduplicate, and group email contacts.</p>
+          <textarea id="emailInput" rows="4">Contact admissions@mckvie.edu.in or hr@codealpha.tech for internship updates. Backup: hemanishukla19@gmail.com, hr@codealpha.tech, support@github.com.</textarea>
+          <div class="box" id="emailOutput">Click "Extract Emails" to scan text...</div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" onclick="runEmailExtractor()">Extract Emails</button>
+          <button class="btn-ghost" onclick="copyEmails()">Copy List</button>
+        </div>
+      </div>
+
+      <!-- 3. Live Web Scraper -->
+      <div class="card">
+        <div>
+          <h2>🌐 3. Web Metadata &amp; Link Scraper</h2>
+          <p class="sub">Fetches live HTML and extracts the page title, meta description, headings, and outbound URLs.</p>
+          <input type="text" id="scrapeUrl" value="https://quotes.toscrape.com/" placeholder="https://example.com" />
+          <div class="box" id="scrapeOutput">Enter a URL and click "Fetch &amp; Parse"...</div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" onclick="runScraper()">Fetch &amp; Parse</button>
+        </div>
+      </div>
+
+      <!-- 4. Live Execution Audit Log -->
+      <div class="card">
+        <div>
+          <h2>🕒 4. Automated Activity Audit Log</h2>
+          <p class="sub">Real-time timestamped log of every Python automation script triggered in this session.</p>
+          <div class="box" id="logBox">
+            <div style="color:var(--muted);">Run any automation module to record an audit entry...</div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <a href="/download_report" class="btn-ghost">Export Log (.TXT)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let lastEmails = [];
+
+    function renderTree(tree) {
+      const box = document.getElementById("treeBox");
+      let html = "";
+      if (tree.root_files && tree.root_files.length) {
+        html += `<div style="color:var(--muted);margin-bottom:6px;">Unsorted Root Files (${tree.root_files.length}):</div>`;
+        tree.root_files.forEach(f => { html += `<span class="tag">${f}</span>`; });
+      }
+      const folders = Object.keys(tree.folders || {});
+      if (folders.length) {
+        folders.forEach(folder => {
+          html += `<div class="folder-title">📂 ${folder}/ (${tree.folders[folder].length})</div>`;
+          tree.folders[folder].forEach(f => { html += `<span class="tag">${f}</span>`; });
+        });
+      }
+      box.innerHTML = html || "Workspace is empty.";
+    }
+
+    function renderLogs(logs) {
+      const box = document.getElementById("logBox");
+      if (!logs || !logs.length) return;
+      box.innerHTML = logs.map(l =>
+        `<div class="log-item"><span class="log-time">[${l.time}]</span> <strong>${l.tool}:</strong> ${l.detail}</div>`
+      ).join("");
+    }
+
+    async function runOrganizer(action) {
+      const res = await fetch("/api/organize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action })
+      });
+      const data = await res.json();
+      renderTree(data.tree);
+      renderLogs(data.logs);
+    }
+
+    async function runEmailExtractor() {
+      const text = document.getElementById("emailInput").value;
+      const res = await fetch("/api/extract_emails", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text })
+      });
+      const data = await res.json();
+      lastEmails = data.emails;
+      const box = document.getElementById("emailOutput");
+      if (!data.emails.length) {
+        box.innerHTML = "No valid email addresses found.";
+      } else {
+        box.innerHTML = `<div style="margin-bottom:6px;">Found <strong>${data.unique_count}</strong> unique email(s) (from ${data.total_matches} total matches):</div>` +
+          data.emails.map(e => `<span class="tag">${e}</span>`).join("");
+      }
+      renderLogs(data.logs);
+    }
+
+    function copyEmails() {
+      if (!lastEmails.length) return;
+      navigator.clipboard.writeText(lastEmails.join("\n"));
+      alert("Extracted emails copied to clipboard!");
+    }
+
+    async function runScraper() {
+      const url = document.getElementById("scrapeUrl").value;
+      const box = document.getElementById("scrapeOutput");
+      box.innerHTML = "Fetching webpage...";
+      const res = await fetch("/api/scrape", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url })
+      });
+      const data = await res.json();
+      if (!data.ok) {
+        box.innerHTML = `<span style="color:#f87171;">Error: ${data.error}</span>`;
+        return;
+      }
+      box.innerHTML = `
+        <div><strong>Title:</strong> ${data.title}</div>
+        <div style="margin-top:4px;color:var(--muted);"><strong>Meta:</strong> ${data.description}</div>
+        <div style="margin-top:6px;"><strong>Links Found:</strong> ${data.links.length}</div>
+      `;
+      renderLogs(data.logs);
+    }
+
+    // Initial render
+    renderTree({{ tree | tojson }});
+    renderLogs({{ logs | tojson }});
+  </script>
+</body>
+</html>
